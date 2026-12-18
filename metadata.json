@@ -1,0 +1,6 @@
+{
+  "name": "CAEX — Cap d'Excellence",
+  "description": "Solutions numériques pour les écoles et les organisations à Kinshasa, RDC.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
