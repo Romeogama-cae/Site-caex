@@ -11,6 +11,16 @@
     --caex-gray: #F3F4F8;
   }
 
+  html {
+    scroll-padding-top: 84px;
+  }
+
+  @media (min-width: 768px) {
+    html {
+      scroll-padding-top: 96px;
+    }
+  }
+
   body {
     font-family: var(--font-sans);
     background-color: #FFFFFF;

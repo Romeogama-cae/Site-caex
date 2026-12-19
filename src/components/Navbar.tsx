@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Menu, Moon, Sun, X, ArrowRight } from 'lucide-react';
 import {
   LOGO_DARK_THEME_SRC,
@@ -23,6 +23,16 @@ export const Navbar: React.FC<NavbarProps> = ({
   onNavigate,
 }) => {
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [isScrolled, setIsScrolled] = useState(false);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setIsScrolled(window.scrollY > 12);
+    };
+    handleScroll();
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
 
   const handleNavClick = (page: PageView, sectionId?: string) => {
     setMobileOpen(false);
@@ -38,7 +48,13 @@ export const Navbar: React.FC<NavbarProps> = ({
   ];
 
   return (
-    <header className="relative z-40 w-full bg-white dark:bg-[#000012] transition-colors duration-200">
+    <header
+      className={`fixed top-0 left-0 right-0 z-40 w-full bg-white/95 dark:bg-[#000012]/95 backdrop-blur-md transition-all duration-200 ${
+        isScrolled
+          ? 'border-b border-[#07076B]/10 dark:border-white/12 shadow-[0_6px_24px_rgba(7,7,107,0.08)] dark:shadow-[0_6px_24px_rgba(0,0,0,0.45)]'
+          : 'border-b border-transparent'
+      }`}
+    >
       <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 pt-3 md:pt-4 flex items-center justify-between gap-4">
         {/* Zone 1: Brand mark with official logo */}
         <button

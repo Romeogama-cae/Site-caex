@@ -90,7 +90,7 @@ export default function App() {
         onNavigate={handleNavigate}
       />
 
-      <main className="flex-1">
+      <main className="flex-1 pt-[76px] sm:pt-[84px] md:pt-[92px]">
         {currentPage === 'home' ? (
           <>
             <Hero theme={theme} onScrollToSection={scrollToSection} />
